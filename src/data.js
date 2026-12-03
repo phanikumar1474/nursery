@@ -2,13 +2,15 @@
 export const INFO = {
   name: 'Sri Shivahari Ayyappa Nursery',
   phone: '+91 94413 86472',
-  phoneAlt: '+91 93908 24948',
+  phoneAlt: '+91 7989693672',
   whatsapp: '919963333672',       // form submissions go here
   whatsappDisplay: '+91 99633 33672',
   email: 'info@shivahariayyappanursery.in',
   address: 'Kadiyam, Rajahmundry, Andhra Pradesh',
   mapQuery: 'Kadiyam Rajahmundry Andhra Pradesh',
-  instagram: '#', youtube: '#', facebook: '#',
+  instagram: 'https://www.instagram.com/sshan_nurseries?avpt=MTRmeXY0NmE4NW53NQ==',
+  youtube: '#',
+  facebook: 'https://www.facebook.com/share/1D6V2Awn1L/',
 }
 export const CATEGORIES = ['All Plants', 'Indoor', 'Outdoor', 'Flowering', 'Fruit', 'Ornamental', 'Medicinal']
 // ===== ADD YOUR PLANTS HERE: put photos in public/img and add a line =====

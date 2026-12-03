@@ -46,6 +46,25 @@ const ALL_PLANTS_CATS = [
   { label: 'Foliage Plants', icon: Sprout },
 ]
 
+const PLANT_BOTANICAL_MAP = {
+  'Alternanthera': 'Alternanthera ficoidea',
+  'Amazon Blue': 'Otacanthus caeruleus',
+  'Blue Daze': 'Evolvulus glomeratus',
+  'Chinese Violet': 'Asystasia gangetica',
+  'Coleus': 'Coleus scutellarioides',
+  'Copperleaf': 'Acalypha wilkesiana',
+  'Globe Amaranth': 'Gomphrena globosa',
+  'Lantana': 'Lantana camara',
+  'Moss Rose': 'Portulaca grandiflora',
+  'Portulaca': 'Portulaca umbraticola',
+  'Purple Perilla': 'Strobilanthes alternata',
+  'Ti Plant': 'Cordyline fruticosa',
+  'Variegated Chinese Violet': "Asystasia gangetica 'Variegata'",
+  'White Buttercup': 'Turnera subulata',
+  'White Mexican Petunia': 'Ruellia simplex',
+  'Yellow Alder': 'Turnera ulmifolia',
+}
+
 const PLANT_CATEGORY_MAP = {
   'Alternanthera': ['Foliage Plants', 'Outdoor Plants'],
   'Amazon Blue': ['Flowering Plants', 'Outdoor Plants'],
@@ -184,11 +203,11 @@ function Hero() {
 
 /* ── Features strip ─────────────────────────────────────── */
 const FEATURES = [
-  [Leaf, '500+', 'Plant Varieties'],
+  [Leaf, '1000+', 'Plant Varieties'],
   [ShieldCheck, 'Healthy Plants', 'Nursery Grown'],
   [Sprout, 'Expert Guidance', 'Plant Care & Setup'],
   [Recycle, 'Eco Friendly', 'Greener Tomorrow'],
-  [Users, '1000+', 'Happy Plant Lovers'],
+  [Users, '10,000+', 'Happy Plant Lovers'],
 ]
 function Features() {
   const ref = useReveal()
@@ -263,9 +282,9 @@ function Plants({ limit = 5 }) {
   let list = cat === 'All Plants'
     ? allPlants
     : allPlants.filter((p) => {
-        const cats = PLANT_CATEGORY_MAP[p.name] || []
-        return cats.includes(cat)
-      })
+      const cats = PLANT_CATEGORY_MAP[p.name] || []
+      return cats.includes(cat)
+    })
   if (limit && cat === 'All Plants') list = list.slice(0, limit)
   return (
     <section className="dark-sec" ref={ref}>
@@ -312,10 +331,10 @@ function Plants({ limit = 5 }) {
 
 /* ── Numbers ─────────────────────────────────────────────── */
 const NUMS = [
-  [Leaf, '500+', 'Plant Varieties'],
-  [Users, '1000+', 'Happy Customers'],
-  [Award, '10+', 'Years of Experience'],
-  [Sprout, '50,000+', 'Plants Nurtured'],
+  [Leaf, '1000+', 'Plant Varieties'],
+  [Users, '10,000+', 'Happy Customers'],
+  [Award, '35+', 'Years of Experience'],
+  [Sprout, '10,00,000+', 'Plants Nurtured'],
   [MapPin, '1', 'Nursery Location'],
 ]
 function Numbers() {
@@ -439,7 +458,7 @@ function Footer() {
   const CONTACTS = [
     { icon: Phone, text: '+91 94413 86472', href: 'tel:+919441386472' },
     { icon: WhatsAppIcon, text: '+91 99633 33672', href: 'https://wa.me/919963333672' },
-    { icon: Phone, text: '+91 93908 24948', href: 'tel:+919390824948' },
+    { icon: Phone, text: INFO.phoneAlt, href: `tel:${INFO.phoneAlt.replace(/\s/g, '')}` },
     { icon: MapPin, text: 'Kadiyam, Rajahmundry,\nAndhra Pradesh', href: 'https://maps.google.com/?q=Kadiyam+Rajahmundry+Andhra+Pradesh' },
   ]
   return (
@@ -452,9 +471,11 @@ function Footer() {
           <Link to="/"><img src={img('logo.png')} alt="Sri Shivahari Ayyappa Nursery" className="ft-logo" /></Link>
           <p className="ft-tagline">Growing Nature.<br />Rooted in Care.</p>
           <div className="ft-soc">
-            <a href={INFO.instagram} aria-label="Instagram" target="_blank" rel="noreferrer"><Instagram size={18} /></a>
-            <a href={INFO.youtube} aria-label="YouTube" target="_blank" rel="noreferrer"><Youtube size={18} /></a>
-            <a href={INFO.facebook} aria-label="Facebook" target="_blank" rel="noreferrer"><Facebook size={18} /></a>
+            <a href={INFO.instagram} aria-label="Instagram" target="_blank" rel="noopener noreferrer"><Instagram size={18} /></a>
+            {INFO.youtube && INFO.youtube !== '#' && (
+              <a href={INFO.youtube} aria-label="YouTube" target="_blank" rel="noopener noreferrer"><Youtube size={18} /></a>
+            )}
+            <a href={INFO.facebook} aria-label="Facebook" target="_blank" rel="noopener noreferrer"><Facebook size={18} /></a>
           </div>
         </div>
         {/* Col 2: Quick Links */}
@@ -663,10 +684,10 @@ function AboutHero() {
 function AboutNumbers() {
   const ref = useReveal()
   const STATS = [
-    [Leaf, '500+', 'Plant Varieties'],
-    [Users, '1000+', 'Happy Customers'],
-    [Award, '10+', 'Years of Experience'],
-    [Sprout, '50,000+', 'Plants Nurtured'],
+    [Leaf, '1000+', 'Plant Varieties'],
+    [Users, '10,000+', 'Happy Customers'],
+    [Award, '35+', 'Years of Experience'],
+    [Sprout, '10,00,000+', 'Plants Nurtured'],
     [MapPin, '1', 'Nursery Location'],
   ]
   return (
@@ -806,9 +827,9 @@ function PlantsPage() {
   const filtered = activeCat === 'All Plants'
     ? allPlants
     : allPlants.filter((p) => {
-        const cats = PLANT_CATEGORY_MAP[p.name] || []
-        return cats.includes(activeCat)
-      })
+      const cats = PLANT_CATEGORY_MAP[p.name] || []
+      return cats.includes(activeCat)
+    })
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / itemsPerPage))
   const startIndex = (page - 1) * itemsPerPage
@@ -885,6 +906,7 @@ function PlantsPage() {
         <div className="pl-grid" key={`pl-page-${page}-${activeCat}`}>
           {paginated.map((plant, idx) => {
             const globalIndex = startIndex + idx
+            const botanicalName = plant.botanicalName || PLANT_BOTANICAL_MAP[plant.name]
             return (
               <article
                 key={plant.id}
@@ -893,7 +915,7 @@ function PlantsPage() {
                 onClick={() => setLightboxIndex(globalIndex)}
                 tabIndex={0}
                 role="button"
-                aria-label={`View enlarged photo of ${plant.name}`}
+                aria-label={`View enlarged photo of ${plant.name}${botanicalName ? ` (${botanicalName})` : ''}`}
                 onKeyDown={(e) => {
                   if (e.key === 'Enter' || e.key === ' ') {
                     e.preventDefault()
@@ -902,12 +924,17 @@ function PlantsPage() {
                 }}
               >
                 <div className="pl-card-img-wrap">
-                  <img src={plant.src} alt={plant.name} loading="lazy" />
+                  <img src={plant.src} alt={`${plant.name}${botanicalName ? ` (${botanicalName})` : ''}`} loading="lazy" />
                 </div>
                 <div className="pl-card-pill">
-                  <span className="pl-pill-leaf" aria-hidden="true">🌿</span>
-                  <strong className="pl-card-name">{plant.name}</strong>
-                  <span className="pl-pill-leaf" aria-hidden="true">🌿</span>
+                  <div className="pl-card-title-row">
+                    <span className="pl-pill-leaf" aria-hidden="true">🌿</span>
+                    <strong className="pl-card-name">{plant.name}</strong>
+                    <span className="pl-pill-leaf" aria-hidden="true">🌿</span>
+                  </div>
+                  {botanicalName && (
+                    <em className="pl-card-botanical">{botanicalName}</em>
+                  )}
                 </div>
               </article>
             )
@@ -1006,7 +1033,7 @@ function PlantsPage() {
 
               <img
                 src={activePlant.src}
-                alt={activePlant.name}
+                alt={`${activePlant.name}${(activePlant.botanicalName || PLANT_BOTANICAL_MAP[activePlant.name]) ? ` (${activePlant.botanicalName || PLANT_BOTANICAL_MAP[activePlant.name]})` : ''}`}
                 className="pl-lb-img"
               />
 
@@ -1027,10 +1054,15 @@ function PlantsPage() {
 
             {/* Bottom Caption Bar */}
             <div className="pl-lb-caption-bar">
-              <div className="pl-lb-pill">
-                <span className="pl-lb-leaf" aria-hidden="true">🌿</span>
-                <h2 className="pl-lb-name">{activePlant.name}</h2>
-                <span className="pl-lb-leaf" aria-hidden="true">🌿</span>
+              <div className="pl-lb-caption-inner">
+                <div className="pl-lb-pill">
+                  <span className="pl-lb-leaf" aria-hidden="true">🌿</span>
+                  <h2 className="pl-lb-name">{activePlant.name}</h2>
+                  <span className="pl-lb-leaf" aria-hidden="true">🌿</span>
+                </div>
+                {(activePlant.botanicalName || PLANT_BOTANICAL_MAP[activePlant.name]) && (
+                  <p className="pl-lb-botanical"><em>{activePlant.botanicalName || PLANT_BOTANICAL_MAP[activePlant.name]}</em></p>
+                )}
               </div>
             </div>
           </div>
@@ -1563,8 +1595,8 @@ function ContactFull() {
     {
       icon: Phone,
       label: 'Alternate Phone',
-      value: '+91 93908 24948',
-      href: 'tel:+919390824948',
+      value: INFO.phoneAlt,
+      href: `tel:${INFO.phoneAlt.replace(/\s/g, '')}`,
       highlight: false,
     },
     {

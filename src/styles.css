@@ -4322,16 +4322,26 @@ footer.ft {
   margin-top: 12px;
   background: #fbf7ee;
   border: 1px solid rgba(16, 49, 26, 0.08);
-  border-radius: 22px;
-  padding: 7px 12px;
+  border-radius: 18px;
+  padding: 8px 10px;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 2px;
   transition: background 0.25s ease, border-color 0.25s ease;
   min-width: 0;
   max-width: 100%;
   box-sizing: border-box;
+}
+
+.pl-card-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  min-width: 0;
 }
 
 .pl-card:hover .pl-card-pill {
@@ -4354,17 +4364,26 @@ footer.ft {
 }
 
 .pl-card-name {
-  font-size: 1.02rem;
+  font-size: 0.98rem;
   font-weight: 700;
   color: #10311a;
   text-align: center;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  line-height: 1.25;
   font-family: 'Poppins', sans-serif;
   letter-spacing: -0.01em;
   min-width: 0;
-  flex: 1 1 auto;
+}
+
+.pl-card-botanical {
+  display: block;
+  font-size: 0.74rem;
+  font-style: italic;
+  font-weight: 500;
+  color: #3f6346;
+  text-align: center;
+  line-height: 1.25;
+  max-width: 100%;
+  word-break: break-word;
 }
 
 @keyframes plCardFadeIn {
@@ -4591,11 +4610,19 @@ footer.ft {
 
 .pl-lb-caption-bar {
   background: #fbf7ee;
-  padding: 18px 24px 20px;
+  padding: 16px 24px 18px;
   border-top: 1px solid rgba(16, 49, 26, 0.08);
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+.pl-lb-caption-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 3px;
 }
 
 .pl-lb-pill {
@@ -4611,11 +4638,18 @@ footer.ft {
 
 .pl-lb-name {
   font-family: 'Poppins', sans-serif;
-  font-size: clamp(1.4rem, 3.5vw, 1.85rem);
+  font-size: clamp(1.35rem, 3.5vw, 1.8rem);
   font-weight: 800;
   color: #10311a;
   margin: 0;
   letter-spacing: -0.02em;
+}
+
+.pl-lb-botanical {
+  margin: 0;
+  font-size: clamp(0.88rem, 2.2vw, 1.02rem);
+  color: #3f6346;
+  font-weight: 500;
 }
 
 /* Responsive Breakpoints for All Plants */
@@ -4709,21 +4743,27 @@ footer.ft {
   }
 
   .pl-card-pill {
-    padding: 5px 6px !important;
+    padding: 6px 6px !important;
     margin-top: 8px !important;
-    gap: 4px !important;
+    gap: 2px !important;
     min-width: 0 !important;
     max-width: 100% !important;
     box-sizing: border-box !important;
   }
 
+  .pl-card-title-row {
+    gap: 4px !important;
+  }
+
   .pl-card-name {
-    font-size: 0.8rem !important;
+    font-size: 0.78rem !important;
     min-width: 0 !important;
-    flex: 1 1 auto !important;
-    overflow: hidden !important;
-    text-overflow: ellipsis !important;
-    white-space: nowrap !important;
+    white-space: normal !important;
+    word-break: break-word !important;
+  }
+
+  .pl-card-botanical {
+    font-size: 0.67rem !important;
   }
 
   .pl-pill-leaf {
@@ -4737,6 +4777,10 @@ footer.ft {
 
   .pl-lb-name {
     font-size: 1.25rem;
+  }
+
+  .pl-lb-botanical {
+    font-size: 0.85rem;
   }
 }
 
@@ -4760,12 +4804,16 @@ footer.ft {
   }
 
   .pl-card-pill {
-    padding: 4px 4px !important;
+    padding: 5px 5px !important;
     gap: 2px !important;
   }
 
   .pl-card-name {
-    font-size: 0.75rem !important;
+    font-size: 0.74rem !important;
+  }
+
+  .pl-card-botanical {
+    font-size: 0.63rem !important;
   }
 
   .pl-pill-leaf {
